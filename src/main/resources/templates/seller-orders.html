@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Orders & Payments</title>
+    <link rel="stylesheet" th:href="@{/seller.css}">
+</head>
+<body>
+
+<h1>💰 My Orders & Payments</h1>
+
+<div th:if="${#lists.isEmpty(orders)}">
+    <p>No orders yet.</p>
+</div>
+
+<table th:if="${!#lists.isEmpty(orders)}" border="1">
+    <thead>
+        <tr>
+            <th>Order ID</th>
+            <th>Parrot Name</th>
+            <th>Buyer</th>
+            <th>Quantity</th>
+            <th>Total Price</th>
+            <th>Status</th>
+            <th>Order Time</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="order : ${orders}">
+            <td th:text="${order.id}"></td>
+            <td th:text="${order.parrot.name}"></td>
+            <td th:text="${order.buyer.username}"></td>
+            <td th:text="${order.quantity}"></td>
+            <td th:text="${order.totalPrice}"></td>
+            <td th:text="${order.status}"></td>
+            <td th:text="${order.orderTime}"></td>
+        </tr>
+    </tbody>
+</table>
+
+<br>
+<a th:href="@{/seller/dashboard}">⬅ Back to Dashboard</a>
+
+</body>
+</html>

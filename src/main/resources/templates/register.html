@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ParrotHub - Register</title>
+    <link rel="stylesheet" th:href="@{/register.css}">
+</head>
+<body>
+    <header>
+        <h1>🦜 ParrotHub</h1>
+        <nav>
+            <a th:href="@{/}">Home</a> |
+            <a th:href="@{/login}">Login</a> |
+            <a th:href="@{/register}">Register</a> |
+          
+        </nav>
+        <hr>
+    </header>
+
+    <main>
+        <section>
+            <h2>Register</h2>
+
+            <!-- Display error message if any -->
+            <div th:if="${error}" style="color:red;">
+                <p th:text="${error}"></p>
+            </div>
+
+            <form th:action="@{/register}" th:object="${user}" method="post">
+
+                <!-- ✅ Added username field -->
+                <div>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" th:field="*{username}" placeholder="Enter a username" required>
+                </div>
+                <br>
+
+                
+                <br>
+
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" th:field="*{email}" placeholder="Enter your email" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" th:field="*{password}" placeholder="Enter your password" required>
+                </div>
+                <br>
+
+                <div>
+                    <label for="role">Role:</label>
+                    <select id="role" th:field="*{role}" required>
+                        <option value="">-- Select Role --</option>
+                        <option value="ADMIN">Admin</option>
+                        <option value="BUYER">Buyer</option>
+                        <option value="SELLER">Seller</option>
+                    </select>
+                </div>
+                <br>
+
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="text" id="phone" th:field="*{phone}" placeholder="Enter your phone number">
+                </div>
+                <br>
+
+                <div>
+                    <label for="address">Address:</label>
+                    <textarea id="address" th:field="*{address}" placeholder="Enter your address"></textarea>
+                </div>
+                <br>
+
+                <div>
+                    <button type="submit">Register</button>
+                </div>
+            </form>
+
+            <p>Already have an account? <a th:href="@{/login}">Login here</a></p>
+        </section>
+    </main>
+
+    <footer>
+        <hr>
+        <p>&copy; 2025 ParrotHub. All rights reserved.</p>
+    </footer>
+</body>
+</html>

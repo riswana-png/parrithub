@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Success | ParrotHub</title>
+    <style>
+        body {
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #56ab2f, #a8e063);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-container {
+            background-color: #fff;
+            border-radius: 15px;
+            padding: 40px 50px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            width: 420px;
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        h2 {
+            color: #2e7d32;
+            font-size: 28px;
+            margin-bottom: 15px;
+        }
+
+        p {
+            color: #333;
+            font-size: 17px;
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+
+        span {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .icon {
+            font-size: 60px;
+            color: #4caf50;
+            margin-bottom: 15px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 30px;
+            background-color: #4caf50;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            background-color: #388e3c;
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="success-container">
+    <div class="icon">✅</div>
+    <h2>Payment Successful!</h2>
+
+    <p>Order ID: <span th:text="${order.id}"></span></p>
+    <p>Amount Paid: ₹<span th:text="${amount}"></span></p>
+    <p>Payment Method: <span th:text="${paymentMethod}"></span></p>
+    <p>Status: <span th:text="${order.status}"></span></p>
+
+    <a href="/buyer/dashboard">Go Back to Dashboard</a>
+</div>
+</body>
+</html>

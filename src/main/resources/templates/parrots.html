@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>All Parrots</title>
+</head>
+<body>
+<h1>Parrots List</h1>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Species</th>
+        <th>Age</th>
+        <th>Gender</th>
+        <th>Price</th>
+        <th>Seller</th>
+        <th>Action</th>
+    </tr>
+    <tr th:each="parrot : ${parrots}">
+        <td th:text="${parrot.id}"></td>
+        <td th:text="${parrot.name}"></td>
+        <td th:text="${parrot.species}"></td>
+        <td th:text="${parrot.age}"></td>
+        <td th:text="${parrot.gender}"></td>
+        <td th:text="${parrot.price}"></td>
+        <td th:text="${parrot.seller != null ? parrot.seller.name : 'N/A'}"></td>
+        <td>
+            <a th:href="@{/parrots/{id}(id=${parrot.id})}">View</a>
+        </td>
+    </tr>
+</table>
+
+<br/>
+<a href="/parrots/add">Add New Parrot</a>
+</body>
+</html>

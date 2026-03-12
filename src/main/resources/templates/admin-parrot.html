@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - View Parrots</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fa;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+        .top-bar {
+            width: 90%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .btn {
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            padding: 8px 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        table {
+            width: 90%;
+            margin: 0 auto;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border-bottom: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <!-- 🔙 Back to Dashboard Button -->
+        <a th:href="@{/admin/dashboard}" class="btn">⬅ Back to Dashboard</a>
+    </div>
+
+    <h2>🐦 Admin - Parrot List</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Species</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Description</th>
+                <th>Price (₹)</th>
+                <th>Image</th>
+                <th>Seller</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="parrot : ${parrots}">
+                <td th:text="${parrot.id}"></td>
+                <td th:text="${parrot.name}"></td>
+                <td th:text="${parrot.species}"></td>
+                <td th:text="${parrot.age}"></td>
+                <td th:text="${parrot.gender}"></td>
+                <td th:text="${parrot.description}"></td>
+                <td th:text="${parrot.price}"></td>
+                <td>
+                    <img th:src="@{${parrot.imageUrl}}" alt="Parrot Image">
+                </td>
+                <td th:text="${parrot.seller != null ? parrot.seller.username : 'Unknown'}"></td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

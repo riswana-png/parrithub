@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Buy Parrot</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1, h2 { text-align: center; }
+        .parrot-info p { font-size: 16px; margin: 5px 0; }
+        input[type="number"] {
+            width: 60px;
+            padding: 5px;
+            margin-right: 10px;
+        }
+        button {
+            background-color: #28a745;
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background-color: #218838; }
+        .message { text-align: center; margin: 10px 0; }
+        .message.error { color: red; }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #007bff;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>Buy Parrot</h1>
+
+    <!-- ✅ Display logged-in buyer name -->
+    <h3 th:text="'Welcome, ' + ${buyer.username}"></h3>
+
+    <!-- Parrot details -->
+    <div th:if="${parrot != null}" class="parrot-info">
+        <h2 th:text="${parrot.name}">Parrot Name</h2>
+        <p>Species: <span th:text="${parrot.species}">Species</span></p>
+        <p>Age: <span th:text="${parrot.age}">Age</span> years</p>
+        <p>Gender: <span th:text="${parrot.gender}">Gender</span></p>
+        <p>Price: ₹<span th:text="${parrot.price}">Price</span></p>
+
+        <div th:if="${buyer != null}">
+            <form action="/buyer/confirm-purchase" method="post">
+    <input type="hidden" name="parrotId" th:value="${parrot.id}">
+    <input type="number" name="quantity" min="1" required>
+    <button type="submit">PayNow</button>
+</form>
+
+        </div>
+    </div>
+
+    <div th:if="${parrot == null}" class="message error">
+        <p>Parrot not found!</p>
+    </div>
+
+    <a th:href="@{/buyer/dashboard}">Back to Dashboard</a>
+</div>
+</body>
+</html>

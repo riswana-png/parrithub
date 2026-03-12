@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Seller Dashboard - ParrotHub</title>
+    <link rel="stylesheet" th:href="@{/seller.css}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <header class="header">
+            <div class="header-left">
+                <h1>🦜 Seller Dashboard</h1>
+                <p class="welcome">
+                    Welcome, 
+                    <span th:text="${seller != null} ? ${seller.name} : 'Seller'">Seller Name</span>
+                </p>
+            </div>
+
+            <!-- ✅ Logout Button -->
+            <div class="header-right">
+                <a th:href="@{/logout}" class="logout-btn">🚪 Logout</a>
+            </div>
+        </header>
+
+        <section class="main-section">
+            <h2>Quick Links</h2>
+            <ul class="link-list">
+                <li><a th:href="@{/parrots/add}" class="btn">➕ Add New Parrot</a></li>
+                <li><a th:href="@{/parrots/seller/view}" class="btn">🦜 View My Parrots</a></li>
+                <li><a th:href="@{/seller/orders/view}" class="btn">💰 View Orders & Payments</a></li>
+            </ul>
+        </section>
+
+        <!-- ✅ Optional Success Message Display -->
+        <div th:if="${successMessage}" class="alert alert-success" 
+             th:text="${successMessage}"></div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Cart</title>
+</head>
+<body>
+<h1>Your Cart</h1>
+
+<div th:if="${cartItems.isEmpty()}">
+    <p>No items in cart.</p>
+</div>
+
+<table th:if="${!cartItems.isEmpty()}" border="1">
+    <tr>
+        <th>Parrot</th>
+        <th>Quantity</th>
+        <th>Total Price</th>
+    </tr>
+    <tr th:each="item : ${cartItems}">
+        <td th:text="${item.parrot.name}"></td>
+        <td th:text="${item.quantity}"></td>
+        <td th:text="${item.totalPrice}"></td>
+    </tr>
+</table>
+</body>
+</html>

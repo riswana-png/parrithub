@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>My Cart - ParrotHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2>My Cart</h2>
+
+    <!-- Success / error messages -->
+    <div th:if="${message}" class="alert alert-success" th:text="${message}"></div>
+
+    <!-- Cart table -->
+    <table class="table table-bordered" th:if="${!#lists.isEmpty(cartItems)}">
+        <thead>
+            <tr>
+                <th>Parrot Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${cartItems}">
+                <td th:text="${item.parrot.name}"></td>
+                <td th:text="${item.parrot.age} + ' years'"></td>
+                <td th:text="${item.parrot.gender}"></td>
+                <td th:text="'₹' + ${item.parrot.price}"></td>
+                <td th:text="${item.quantity}"></td>
+                <td th:text="'₹' + ${item.parrot.price * item.quantity}"></td>
+                <td>
+                    <form th:action="@{/buyer/pay/{parrotId}/{userId}(parrotId=${item.parrot.id}, userId=${buyer.id})}" method="post">
+                        <button type="submit" class="btn btn-success btn-sm">Pay Now</button>
+                    </form>
+                </td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <th colspan="5" class="text-end">Total Amount:</th>
+                <th th:text="'₹' + ${#numbers.sum(cartItems, 'parrot.price * quantity')}"></th>
+                <th></th>
+            </tr>
+        </tfoot>
+    </table>
+
+    <!-- Empty cart message -->
+    <div th:if="${#lists.isEmpty(cartItems)}" class="alert alert-warning">
+        Your cart is empty.
+    </div>
+
+    <!-- Clear Cart button -->
+    <form th:action="@{/buyer/cart/clear/{userId}(userId=${buyer.id})}" method="post" th:if="${!#lists.isEmpty(cartItems)}">
+        <button type="submit" class="btn btn-danger">Clear Cart</button>
+    </form>
+
+    <a th:href="@{/buyer/dashboard}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+</div>
+</body>
+</html>
